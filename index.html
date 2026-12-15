@@ -33,8 +33,10 @@ h2{margin:0;font-size:clamp(27px,7.4vw,44px);line-height:1.12;font-weight:700;le
 .ghost{align-self:center;padding:12px 0;font-size:15px;font-weight:400}
 .hero{height:100svh;position:relative}
 .hero-in{position:absolute;left:0;right:0;bottom:0;padding:0 24px calc(48px + env(safe-area-inset-bottom));will-change:transform,opacity}
-.ht{margin:0;font-size:clamp(30px,8.4vw,60px);line-height:1.05;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
+.ht{margin:0;max-width:14ch;font-size:clamp(30px,8.4vw,60px);line-height:1.05;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
 .hs{max-width:36ch}
+.hb{margin-top:16px}
+.ht+.hs{font-size:clamp(19px,4.6vw,24px);font-weight:300;color:var(--t1)}
 .go{margin:22px 0 0;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--t1)}
 .go svg{animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
@@ -74,13 +76,13 @@ footer .side{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 2
   <div class="scenes">
     <section class="hero" id="hero"><div class="hero-in" id="heroIn">
       <p class="k">The Upskilling Labs · Winter Campaign</p>
-      <h1 class="ht">Put a full-time leader behind thousands of people learning the new work.</h1>
-      <p class="p hs">Help us raise $40,000 by January 31 to hire The Labs' first full-time leader. <a href="#give">Give now</a>.</p>
+      <h1 class="ht">Funding The Labs' first leader.</h1>
+      <p class="p hs">$40,000 by January 31.</p>
       <div class="meter" aria-hidden="true"><div class="track"><div class="fill" data-fill></div></div></div>
-      <p class="mt"><b data-raised>Goal: $40,000</b><span data-of hidden> of $40,000</span> · Closes January 31</p>
-      <p class="go"><span>Scroll</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></p>
+      <p class="mt"><b data-raised>Goal: $40,000</b><span data-of hidden> of $40,000</span><span data-left></span></p>
+      <div class="btns hb"><a class="btn" href="https://www.every.org/theupskillinglabs/f/fund-a-leader-for-learning?code=69265e4b&amp;suggestedAmounts=50,100,250,1000#donate" rel="noopener">Give</a><a class="ghost" href="#story">Read the story</a></div>
     </div></section>
-    <section class="scene"><div class="in"><div class="side"><h2>Thousands of people have come to a workshop at The Labs.</h2><p class="p">It started as a pilot at DC Public Library in 2025 and grew, one workshop at a time, across the DMV.</p></div></div></section>
+    <section class="scene" id="story"><div class="in"><div class="side"><h2>Put a full-time leader behind thousands of people learning the new work.</h2><p class="p">Thousands have come to a workshop at The Labs since a 2025 pilot at DC Public Library, and it grew one workshop at a time across the DMV.</p></div></div></section>
     <section class="scene"><div class="in"><div class="side"><h2>Work is changing faster than any course can keep up.</h2><p class="p">The tools change month to month, and the forces behind them work at the scale of markets. Looking out for ourselves, our families and neighbors is ours to do.</p></div></div></section>
     <section class="scene"><div class="in"><div class="side"><h2>So neighbors are learning it together, on real problems.</h2><p class="p">From working with AI to durable skills like storytelling, people pick up a real problem, find others to work on it with and learn what the work needs as they go. Proof of work, not credentials.</p></div></div></section>
     <section class="scene"><div class="in"><div class="side"><h2>All of it runs on volunteer power, so far.</h2><p class="p">About 120 founding contributors run the workshops, the trainings and the platform. In 2027, Arlington County and Johns Hopkins University are funding workshops with The Labs, and that work needs someone on it every day.</p></div></div></section>
@@ -95,7 +97,7 @@ footer .side{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 2
   <p class="k" style="margin:0">Winter Campaign</p>
   <h1>Help more people learn the new work by doing it.</h1>
   <div class="meter" aria-hidden="true" style="margin:0"><div class="track"><div class="fill" data-fill></div></div></div>
-  <p class="mt" style="margin:0"><b data-raised>Goal: $40,000</b><span data-of hidden> of $40,000</span> · Closes January 31</p>
+  <p class="mt" style="margin:0"><b data-raised>Goal: $40,000</b><span data-of hidden> of $40,000</span><span data-left> · Closes January 31</span></p>
   <p>Most gifts go through Every.org, which takes cards, bank transfers, PayPal, Venmo, stock, crypto and donor-advised funds. Superbloom, The Labs' fiscal sponsor, sends your tax receipt.</p>
   <div class="amts" role="group" aria-label="Choose an amount">
     <a class="amt" href="https://www.every.org/theupskillinglabs/f/fund-a-leader-for-learning?code=69265e4b&amp;suggestedAmounts=50,100,250,1000&amp;amount=50#donate" rel="noopener">$50</a><a class="amt on" href="https://www.every.org/theupskillinglabs/f/fund-a-leader-for-learning?code=69265e4b&amp;suggestedAmounts=50,100,250,1000&amp;amount=100#donate" rel="noopener">$100</a><a class="amt" href="https://www.every.org/theupskillinglabs/f/fund-a-leader-for-learning?code=69265e4b&amp;suggestedAmounts=50,100,250,1000&amp;amount=250#donate" rel="noopener">$250</a><a class="amt" href="https://www.every.org/theupskillinglabs/f/fund-a-leader-for-learning?code=69265e4b&amp;suggestedAmounts=50,100,250,1000&amp;amount=1000#donate" rel="noopener">$1,000</a><a class="amt" href="https://www.every.org/theupskillinglabs/f/fund-a-leader-for-learning?code=69265e4b&amp;suggestedAmounts=50,100,250,1000#donate" rel="noopener">Other</a>
@@ -136,6 +138,9 @@ footer .side{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 2
 // ── the campaign total: the Every.org fundraiser's raised amount, served by theupskillinglabs.org
 // (/api/give/total, cached five minutes). Until it answers, the page shows the goal alone. ──
 const GOAL = 40000;
+// days left: the campaign closes at the end of January 31, Eastern time
+const left = Math.ceil((Date.parse("2027-02-01T05:00:00Z") - Date.now()) / 864e5);
+for (const el of document.querySelectorAll("[data-left]")) el.textContent = left > 1 ? ` · ${left} days left` : left === 1 ? " · Last day" : " · Closed January 31";
 const showTotal = (raised) => {
   for (const el of document.querySelectorAll("[data-raised]")) el.textContent = "$" + raised.toLocaleString("en-US") + " raised";
   for (const el of document.querySelectorAll("[data-of]")) el.hidden = false;
