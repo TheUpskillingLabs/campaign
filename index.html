@@ -62,7 +62,23 @@ details{border-top:1px solid var(--line);padding:4px 0}
 details:last-of-type{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:500;color:var(--t1)}
 details p{padding:0 0 14px}
-.todo{color:#f2c97d}
+button.ghost{background:none;border:0;color:var(--teal);font:inherit;text-decoration:underline;cursor:pointer}
+button.btn{border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn.line{margin-top:14px;background:none;color:var(--t1);border:1px solid rgba(244,248,249,.45);width:100%}
+dialog{width:min(34rem,calc(100% - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid var(--line);border-radius:20px;background:#041d26;color:var(--t1);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(0,10,14,.78);backdrop-filter:blur(3px)}
+.dlg{padding:26px 22px 24px;display:flex;flex-direction:column;gap:14px}
+.dlg h2{font-size:clamp(24px,6vw,30px);padding-right:40px}
+.dlg p{margin:0;color:var(--t2);font-size:16px}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:999px;border:0;background:none;color:var(--t2);font-size:26px;line-height:1;cursor:pointer}
+.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:400;color:var(--t2)}
+.f input,.f select,.f textarea{font:300 17px/1.4 Geologica,system-ui,sans-serif;color:var(--t1);background:var(--ink);border:1px solid rgba(244,248,249,.25);border-radius:12px;padding:12px 14px;min-height:50px;width:100%}
+.f textarea{min-height:96px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:transparent}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.dlg .err{color:#ffb4a8;font-size:15px}
+[hidden]{display:none!important}
+.dlg .btn[disabled]{opacity:.6;cursor:wait}
 footer{position:relative;z-index:2;background:var(--ink);border-top:1px solid var(--line);color:var(--t3);font-size:14px;padding:24px}
 footer .side{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;max-width:40rem}
 @media (min-aspect-ratio:1/1){.in{bottom:auto;top:50%;transform:translateY(-50%);padding:0 0 0 6vw}.side{margin:0;max-width:30rem}.hero-in{padding-left:6vw}.btns{flex-direction:row;align-items:center;gap:24px}.btns .ghost{align-self:auto}.give .side,footer .side{margin:0 auto}}
@@ -89,7 +105,7 @@ footer .side{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 2
     <section class="scene"><div class="in"><div class="side"><h2>Your gift puts one person on it every day.</h2><p class="p">In addition to our grants and other funds raised, $40,000 funds The Labs' first full-time leader to deliver those commitments, improve the platform and learning catalog, and grow beyond the DMV. Local leadership stays with each region's own Steering Committee.</p></div></div></section>
     <section class="scene"><div class="in"><div class="side"><h2>What we're building here becomes the playbook for three new cities.</h2><p class="p">We're aiming for three new cities by the end of 2027, each led by its own community and all sharing one platform.</p></div></div></section>
     <section class="scene"><div class="in"><div class="side"><h2>One day, a lab within reach of every neighborhood.</h2><p class="p">That's the long-term vision: equipping everyday people to build their own future of work, side by side at their public library.</p></div></div></section>
-    <section class="scene"><div class="in"><div class="side"><h2>Be one of the founding donors.</h2><p class="p">This is a founding moment. We're moving fast, and much of it is still being built.</p><div class="btns"><a class="btn" href="https://www.every.org/theupskillinglabs/f/fund-a-leader-for-learning?code=69265e4b&amp;suggestedAmounts=50,100,250,1000#donate" rel="noopener">Give Now</a><a class="ghost" href="#larger-gift">Talk about a larger gift</a></div></div></div></section>
+    <section class="scene"><div class="in"><div class="side"><h2>Be one of the founding donors.</h2><p class="p">This is a founding moment. We're moving fast, and much of it is still being built.</p><div class="btns"><a class="btn" href="https://www.every.org/theupskillinglabs/f/fund-a-leader-for-learning?code=69265e4b&amp;suggestedAmounts=50,100,250,1000#donate" rel="noopener">Give Now</a><button type="button" class="ghost" data-gift>Talk about a larger gift</button></div></div></div></section>
   </div>
 </div>
 
@@ -103,7 +119,7 @@ footer .side{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 2
     <a class="amt" href="https://www.every.org/theupskillinglabs/f/fund-a-leader-for-learning?code=69265e4b&amp;suggestedAmounts=50,100,250,1000&amp;amount=50#donate" rel="noopener">$50</a><a class="amt on" href="https://www.every.org/theupskillinglabs/f/fund-a-leader-for-learning?code=69265e4b&amp;suggestedAmounts=50,100,250,1000&amp;amount=100#donate" rel="noopener">$100</a><a class="amt" href="https://www.every.org/theupskillinglabs/f/fund-a-leader-for-learning?code=69265e4b&amp;suggestedAmounts=50,100,250,1000&amp;amount=250#donate" rel="noopener">$250</a><a class="amt" href="https://www.every.org/theupskillinglabs/f/fund-a-leader-for-learning?code=69265e4b&amp;suggestedAmounts=50,100,250,1000&amp;amount=1000#donate" rel="noopener">$1,000</a><a class="amt" href="https://www.every.org/theupskillinglabs/f/fund-a-leader-for-learning?code=69265e4b&amp;suggestedAmounts=50,100,250,1000#donate" rel="noopener">Other</a>
   </div>
   <div class="btns" style="margin-top:8px"><a class="btn" href="https://www.every.org/theupskillinglabs/f/fund-a-leader-for-learning?code=69265e4b&amp;suggestedAmounts=50,100,250,1000#donate" rel="noopener">Give Now</a></div>
-  <div class="card" id="larger-gift"><p><b style="font-weight:600;color:var(--t1)">Thinking about $2,500 or more?</b> Talk with us first. We'll find the best way for you to give and show you exactly where it goes. <a href="mailto:amg@theupskillinglabs.org,board@theupskillinglabs.org?subject=A%20larger%20gift%20to%20The%20Labs">Talk about a larger gift</a></p></div>
+  <div class="card" id="larger-gift"><p><b style="font-weight:600;color:var(--t1)">Thinking about $2,500 or more?</b> Talk with us first. We'll find the best way for you to give and show you exactly where it goes.</p><button type="button" class="btn line" data-gift>Talk about a larger gift</button></div>
 
   <h3>What your gift does</h3>
   <ul class="list">
@@ -128,6 +144,27 @@ footer .side{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 2
     <details><summary>What happens after January 31?</summary><p>The new leader gets to work, and you get the first update. Next comes a larger raise to build the team and open new regional chapters.</p></details>
   </div>
 </div></section>
+<dialog id="gift" aria-labelledby="gift-h" data-lenis-prevent>
+  <form class="dlg" id="gift-form" novalidate>
+    <button type="button" class="x" data-close aria-label="Close">&times;</button>
+    <h2 id="gift-h">Talk about a larger gift</h2>
+    <p>Tell us a little about what you have in mind. We'll get back to you soon.</p>
+    <label class="f">Your name<input name="name" autocomplete="name" required maxlength="120"></label>
+    <label class="f">Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+    <label class="f">Phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+    <label class="f">Gift you're considering<select name="range"><option value="">Choose one</option><option>$2,500 to $9,999</option><option>$10,000 to $24,999</option><option>$25,000 or more</option><option>Not sure yet</option></select></label>
+    <label class="f">Anything we should know? (optional)<textarea name="message" maxlength="2000"></textarea></label>
+    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="err" id="gift-err" role="alert" hidden></p>
+    <button class="btn" type="submit">Send</button>
+  </form>
+  <div class="dlg" id="gift-done" hidden>
+    <button type="button" class="x" data-close aria-label="Close">&times;</button>
+    <h2>Thank you.</h2>
+    <p>Your note is on its way. We'll be in touch soon.</p>
+    <button type="button" class="btn" data-close>Done</button>
+  </div>
+</dialog>
 <footer><div class="side"><span>The Upskilling Labs, Inc. is a DC nonprofit corporation, fiscally sponsored by Superbloom.</span><span>Rooted in your local library.</span></div></footer>
 
 <!-- every.org embed script: opens the donate popup in place on clicks to our every.org links (as on theupskillinglabs.org) -->
@@ -146,10 +183,37 @@ const showTotal = (raised) => {
   for (const el of document.querySelectorAll("[data-of]")) el.hidden = false;
   for (const el of document.querySelectorAll("[data-fill]")) el.style.width = Math.min(100, (raised / GOAL) * 100) + "%";
 };
+// ── Larger-gift form: a dialog that posts to /api/give/inquiry, which emails the Board. ──
+{
+  const dlg = document.getElementById("gift"), form = document.getElementById("gift-form"), done = document.getElementById("gift-done"), err = document.getElementById("gift-err");
+  const open = () => { form.hidden = false; done.hidden = true; err.hidden = true; window.__lenis && window.__lenis.stop(); dlg.showModal(); };
+  const close = () => dlg.close();
+  dlg.addEventListener("close", () => { window.__lenis && window.__lenis.start(); });
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); });
+  document.querySelectorAll("[data-gift]").forEach((b) => b.addEventListener("click", open));
+  dlg.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", close));
+  if (location.hash === "#larger-gift-form") open();
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form));
+    const say = (m) => { err.textContent = m; err.hidden = false; };
+    if (!d.name.trim()) return say("Please add your name."), form.name.focus();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) return say("Please add an email address we can reply to."), form.email.focus();
+    const btn = form.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = "Sending…"; err.hidden = true;
+    try {
+      const r = await fetch("https://theupskillinglabs.org/api/give/inquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || "");
+      form.reset(); form.hidden = true; done.hidden = false; done.querySelector(".btn").focus();
+    } catch (x) {
+      say((x && x.message) || "We couldn't send that just now. Please email board@theupskillinglabs.org.");
+    } finally { btn.disabled = false; btn.textContent = "Send"; }
+  });
+}
 fetch("https://theupskillinglabs.org/api/give/total").then((r) => (r.ok ? r.json() : null)).then((d) => { if (d && typeof d.raised === "number") showTotal(d.raised); }).catch(() => {});
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (!reduce && window.Lenis) { const l = new Lenis({ lerp: 0.1, anchors: true }); const raf = (t) => { l.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+if (!reduce && window.Lenis) { const l = new Lenis({ lerp: 0.1, anchors: true }); window.__lenis = l; const raf = (t) => { l.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
 
 const cv = document.getElementById("cv"), cx = cv.getContext("2d");
 const bar = document.getElementById("bar"), journey = document.getElementById("journey");
