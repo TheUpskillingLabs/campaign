@@ -77,7 +77,7 @@ footer .side{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 2
       <h1 class="ht">Put a full-time leader behind thousands of people learning the new work.</h1>
       <p class="p hs">Help us raise $40,000 by January 31 to hire The Labs' first full-time leader. <a href="#give">Give now</a>.</p>
       <div class="meter" aria-hidden="true"><div class="track"><div class="fill" data-fill></div></div></div>
-      <p class="mt"><b data-raised>$[X] raised</b> of $40,000 · Closes January 31</p>
+      <p class="mt"><b data-raised>Goal: $40,000</b><span data-of hidden> of $40,000</span> · Closes January 31</p>
       <p class="go"><span>Scroll</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></p>
     </div></section>
     <section class="scene"><div class="in"><div class="side"><h2>Thousands of people have come to a workshop at The Labs.</h2><p class="p">It started as a pilot at DC Public Library in 2025 and grew, one workshop at a time, across the DMV.</p></div></div></section>
@@ -95,7 +95,7 @@ footer .side{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 2
   <p class="k" style="margin:0">Winter Campaign</p>
   <h1>Help more people learn the new work by doing it.</h1>
   <div class="meter" aria-hidden="true" style="margin:0"><div class="track"><div class="fill" data-fill></div></div></div>
-  <p class="mt" style="margin:0"><b data-raised>$[X] raised</b> of $40,000 · Closes January 31</p>
+  <p class="mt" style="margin:0"><b data-raised>Goal: $40,000</b><span data-of hidden> of $40,000</span> · Closes January 31</p>
   <p>Most gifts go through Every.org, which takes cards, bank transfers, PayPal, Venmo, stock, crypto and donor-advised funds. Superbloom, The Labs' fiscal sponsor, sends your tax receipt.</p>
   <div class="amts" role="group" aria-label="Choose an amount">
     <a class="amt" href="https://www.every.org/theupskillinglabs/f/fund-a-leader-for-learning?code=69265e4b&amp;suggestedAmounts=50,100,250,1000&amp;amount=50#donate" rel="noopener">$50</a><a class="amt on" href="https://www.every.org/theupskillinglabs/f/fund-a-leader-for-learning?code=69265e4b&amp;suggestedAmounts=50,100,250,1000&amp;amount=100#donate" rel="noopener">$100</a><a class="amt" href="https://www.every.org/theupskillinglabs/f/fund-a-leader-for-learning?code=69265e4b&amp;suggestedAmounts=50,100,250,1000&amp;amount=250#donate" rel="noopener">$250</a><a class="amt" href="https://www.every.org/theupskillinglabs/f/fund-a-leader-for-learning?code=69265e4b&amp;suggestedAmounts=50,100,250,1000&amp;amount=1000#donate" rel="noopener">$1,000</a><a class="amt" href="https://www.every.org/theupskillinglabs/f/fund-a-leader-for-learning?code=69265e4b&amp;suggestedAmounts=50,100,250,1000#donate" rel="noopener">Other</a>
@@ -133,12 +133,15 @@ footer .side{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 2
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 {
-// ── the campaign total: set RAISED (whole dollars) when gifts come in; null keeps the placeholder ──
-const GOAL = 40000, RAISED = null;
-if (RAISED !== null) {
-  for (const el of document.querySelectorAll("[data-raised]")) el.textContent = "$" + RAISED.toLocaleString("en-US") + " raised";
-  for (const el of document.querySelectorAll("[data-fill]")) el.style.width = Math.min(100, (RAISED / GOAL) * 100) + "%";
-}
+// ── the campaign total: the Every.org fundraiser's raised amount, served by theupskillinglabs.org
+// (/api/give/total, cached five minutes). Until it answers, the page shows the goal alone. ──
+const GOAL = 40000;
+const showTotal = (raised) => {
+  for (const el of document.querySelectorAll("[data-raised]")) el.textContent = "$" + raised.toLocaleString("en-US") + " raised";
+  for (const el of document.querySelectorAll("[data-of]")) el.hidden = false;
+  for (const el of document.querySelectorAll("[data-fill]")) el.style.width = Math.min(100, (raised / GOAL) * 100) + "%";
+};
+fetch("https://theupskillinglabs.org/api/give/total").then((r) => (r.ok ? r.json() : null)).then((d) => { if (d && typeof d.raised === "number") showTotal(d.raised); }).catch(() => {});
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (!reduce && window.Lenis) { const l = new Lenis({ lerp: 0.1, anchors: true }); const raf = (t) => { l.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
